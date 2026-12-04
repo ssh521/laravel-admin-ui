@@ -4,25 +4,25 @@
     $dtreeImg = fn ($name) => asset('images/dtree/' . $name);
 @endphp
 
-<div class="dtree">
+<div class="dtree [&_.dtree-img]:h-[22px] lg:[&_.dtree-img]:h-[18px] lg:[&_.dTreeNode]:min-h-[18px] lg:leading-[18px]">
     <div class="p-2">
         {{-- Root: 사이트명 --}}
         <div class="dTreeNode flex items-center cursor-pointer select-none"
             @click="if (! $event.target.closest('a')) window.location.href = @js(route('admin.index'))">
-            <img src="{{ $dtreeImg('base.gif') }}" alt="" class="dtree-img flex-shrink-0" />
+            <img src="{{ $dtreeImg('base.gif') }}" alt="" class="dtree-img w-[19px] shrink-0" />
             <a href="{{ route('admin.index') }}" class="node {{ request()->routeIs('admin.index') ? 'nodeSel' : '' }} ml-0.5" title="{{ config('app.name') }}">
                 {{ config('app.name') }}
             </a>
         </div>
         @if($sidebarMenuCategories && $sidebarMenuCategories->count() > 0)
-            @foreach($sidebarMenuCategories as $catIndex => $category)
+            @foreach($sidebarMenuCategories as $category)
                 @php
                     $menus = $category->activeMenus;
                     $hasChildren = $menus->count() > 0;
-                    $isLastCategory = $catIndex === $sidebarMenuCategories->count() - 1;
+                    $isLastCategory = $loop->last;
                 @endphp
                 <div class="dtree-node" x-data="window.dtreeNode('category-{{ $category->id }}')"
-                    data-node-id="category-{{ $category->id }}">
+                    wire:key="sidebar-category-{{ $category->id }}" data-node-id="category-{{ $category->id }}">
                     {{-- 폴더 노드 (카테고리) --}}
                     @if($hasChildren)
                     <button type="button"
@@ -36,24 +36,17 @@
                     @endif
                         <span class="dtree-indent flex items-center">
                             @if($hasChildren)
-                                <span class="dtree-toggle inline-flex items-center justify-center" aria-hidden="true">
-                                    <span x-show="!isOpen" class="dtree-toggle-control" aria-hidden="true">
-                                        <x-laravel-admin::admin.icon name="chevron-right" class="size-3.5" />
-                                    </span>
-                                    <span x-show="isOpen" x-cloak class="dtree-toggle-control" aria-hidden="true">
-                                        <x-laravel-admin::admin.icon name="chevron-down" class="size-3.5" />
-                                    </span>
-                                </span>
+                                <img src="{{ $dtreeImg($isLastCategory ? 'plusbottom.gif' : 'plus.gif') }}" alt="" class="dtree-img"
+                                    x-bind:src="isOpen ? @js($dtreeImg($isLastCategory ? 'minusbottom.gif' : 'minus.gif')) : @js($dtreeImg($isLastCategory ? 'plusbottom.gif' : 'plus.gif'))" />
                             @else
                                 <img src="{{ $dtreeImg($isLastCategory ? 'joinbottom.gif' : 'join.gif') }}" alt="" class="dtree-img" />
                             @endif
                         </span>
-                        @if($hasChildren)
-                            <span x-show="!isOpen" class="dtree-folder-icon" aria-hidden="true"></span>
-                            <span x-show="isOpen" x-cloak class="dtree-folder-icon dtree-folder-icon-open" aria-hidden="true"></span>
-                        @else
-                            <span class="dtree-folder-icon" aria-hidden="true"></span>
-                        @endif
+                        <img src="{{ $dtreeImg('folder.gif') }}" alt="" class="dtree-img"
+                            @if($hasChildren)
+                                x-bind:src="isOpen ? @js($dtreeImg('folderopen.gif')) : @js($dtreeImg('folder.gif'))"
+                            @endif
+                        />
                         <span class="dtree-text ml-1">{{ $category->name }}</span>
                     @if($hasChildren)
                     </button>
@@ -65,17 +58,21 @@
                     <div id="dtree-category-{{ $category->id }}-children"
                         x-show="isOpen" x-cloak x-collapse class="dtree-children clip"
                         role="group" aria-labelledby="dtree-category-{{ $category->id }}-toggle">
-                        @foreach($menus as $menuIndex => $menu)
-                            @php
-                                $isLastMenu = $menuIndex === $menus->count() - 1;
-                            @endphp
+                        @foreach($menus as $menu)
                             <div class="dTreeNode flex items-center cursor-pointer select-none"
+                                wire:key="sidebar-menu-{{ $menu->id }}"
                                 @click="if (! $event.target.closest('a')) { const link = $el.querySelector('a.node'); if (link?.target === '_blank') { window.open(link.href, '_blank', 'noopener'); } else if (link) { window.location.href = link.href; } }">
-                                <span class="dtree-indent flex items-center flex-shrink-0 ml-[0.1rem]">
-                                    <img src="{{ $dtreeImg('empty.gif') }}" alt="" class="dtree-img" />
-                                    <img src="{{ $dtreeImg($isLastMenu ? 'joinbottom.gif' : 'join.gif') }}" alt="" class="dtree-img" />
+                                <span class="dtree-indent flex items-center shrink-0">
+                                    <img src="{{ $dtreeImg($isLastCategory ? 'empty.gif' : 'line.gif') }}" alt="" class="dtree-img" />
+                                    <img src="{{ $dtreeImg($loop->last ? 'joinbottom.gif' : 'join.gif') }}" alt="" class="dtree-img" />
                                 </span>
-                                <x-laravel-admin::admin.icon :name="$menu->icon ?: 'file-lines'" class="dtree-menu-icon dtree-menu-icon-page" />
+                                @if(filled($menu->icon))
+                                    <span class="inline-flex w-[18px] shrink-0 items-center justify-center">
+                                        <x-laravel-admin::admin.icon :name="$menu->icon" class="dtree-menu-icon dtree-menu-icon-page size-4" />
+                                    </span>
+                                @else
+                                    <img src="{{ $dtreeImg('page.gif') }}" alt="" class="dtree-img" />
+                                @endif
                                 @if($menu->target === '_blank')
                                     <a href="{{ $menu->url }}" target="_blank" title="{{ $menu->name }}"
                                         class="node ml-1 {{ $menu->isCurrentPage() ? 'nodeSel' : '' }}">

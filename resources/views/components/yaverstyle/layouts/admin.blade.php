@@ -269,7 +269,7 @@
 
             <!-- 왼쪽 사이드바 -->
             <div id="admin-desktop-sidebar" x-show="isDesktop" x-bind:aria-hidden="(! isDesktop).toString()"
-                class="admin-sidebar-surface hidden shrink-0 lg:block lg:min-h-[calc(100dvh-4rem)] shadow-lg border-r border-gray-200 dark:border-gray-700"
+                class="admin-sidebar-surface hidden shrink-0 lg:block lg:min-h-[calc(100dvh-4rem)]"
                 :style="`width: ${sidebarWidth}px;`">
                 <!-- 관리자 메뉴 네비게이션 -->
                 <nav class="h-full overflow-y-auto" aria-label="{{ __('관리자 주 메뉴') }}">
@@ -282,18 +282,18 @@
                 x-on:pointerdown.prevent="startSidebarResize($event)"
                 x-on:keydown.arrow-left.prevent="resizeSidebarTo(sidebarWidth - 16); saveSidebarWidth()"
                 x-on:keydown.arrow-right.prevent="resizeSidebarTo(sidebarWidth + 16); saveSidebarWidth()"
-                class="group relative hidden w-3 shrink-0 cursor-col-resize items-stretch justify-center bg-gray-100/70 transition hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-500 lg:flex lg:min-h-[calc(100dvh-4rem)] dark:bg-gray-800/70 dark:hover:bg-indigo-950/40"
+                x-bind:data-resizing="isResizingSidebar.toString()"
+                class="relative z-10 -mx-1.5 hidden w-3 shrink-0 cursor-col-resize items-stretch justify-center text-slate-400 opacity-0 transition-[background-color,color,opacity] motion-reduce:transition-none lg:flex lg:min-h-[calc(100dvh-4rem)]
+                    hover:bg-slate-400/15 hover:text-slate-600 hover:opacity-100 data-[resizing=true]:bg-slate-400/15 data-[resizing=true]:text-slate-600 data-[resizing=true]:opacity-100
+                    focus-visible:text-slate-600 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-500
+                    dark:text-slate-600 dark:hover:bg-slate-500/20 dark:hover:text-slate-300 dark:focus-visible:text-slate-300 dark:data-[resizing=true]:bg-slate-500/20 dark:data-[resizing=true]:text-slate-300"
                 role="separator"
                 aria-orientation="vertical"
                 aria-label="{{ __('왼쪽 메뉴 폭 조절') }}"
                 tabindex="0"
                 title="{{ __('왼쪽 메뉴 폭 조절') }}">
-                <div class="h-full w-0.5 bg-gray-300 transition group-hover:w-1 group-hover:bg-indigo-500 dark:bg-gray-600 dark:group-hover:bg-indigo-400"
-                    :class="{ 'w-1 bg-indigo-500 dark:bg-indigo-400': isResizingSidebar }"></div>
-                <div class="pointer-events-none absolute top-1/2 flex h-9 w-4 -translate-y-1/2 items-center justify-center rounded bg-white/85 shadow-sm ring-1 ring-gray-300 transition group-hover:ring-indigo-400 dark:bg-gray-900/85 dark:ring-gray-600 dark:group-hover:ring-indigo-400">
-                    <span class="h-5 w-0.5 rounded-full bg-gray-400 dark:bg-gray-500"></span>
-                    <span class="ml-0.5 h-5 w-0.5 rounded-full bg-gray-400 dark:bg-gray-500"></span>
-                </div>
+                <div aria-hidden="true" class="pointer-events-none w-0.5 bg-current"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute top-1/2 h-9 w-1.5 -translate-y-1/2 rounded-full bg-current"></div>
             </div>
 
             <!-- 메인 콘텐츠 영역 -->

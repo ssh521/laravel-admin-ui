@@ -985,7 +985,9 @@ class LaravelAdminUiServiceProviderTest extends TestCase
         $this->assertStringContainsString('adminSidebarWidth', $layout);
         $this->assertStringContainsString('startSidebarResize', $layout);
         $this->assertStringContainsString('role="separator"', $layout);
-        $this->assertStringContainsString('admin-sidebar-surface', $layout);
+        $this->assertStringContainsString('x-bind:data-resizing="isResizingSidebar.toString()"', $layout);
+        $this->assertMatchesRegularExpression('/class="relative z-10 -mx-1.5 hidden w-3 shrink-0 [^"]*opacity-0[^"]*hover:opacity-100[^"]*data-\[resizing=true\]:opacity-100[^"]*focus-visible:opacity-100/', $layout);
+        $this->assertStringContainsString('class="admin-sidebar-surface hidden shrink-0 lg:block lg:min-h-[calc(100dvh-4rem)]"', $layout);
         $this->assertStringContainsString('h-full min-h-screen bg-white font-sans antialiased md:bg-[#E7E7D6] dark:bg-gray-950', $layout);
         $this->assertStringContainsString('min-h-screen flex pt-16 bg-white md:bg-[#E7E7D6] dark:bg-gray-950', $layout);
         $this->assertStringContainsString('min-w-0 flex-1 flex flex-col md:mt-2 mx-0 md:mx-4 lg:mx-6', $layout);
@@ -1087,16 +1089,15 @@ class LaravelAdminUiServiceProviderTest extends TestCase
         $this->assertStringContainsString('.dtree button.dTreeNode:focus-visible', $css);
     }
 
-    public function test_left_menu_uses_styleable_controls_for_primary_tree_icons(): void
+    public function test_left_menu_uses_classic_dtree_icons_and_connectors(): void
     {
         $leftMenu = file_get_contents(__DIR__.'/../../resources/views/livewire/admin/left-menu.blade.php');
         $mobileMenu = file_get_contents(__DIR__.'/../../resources/views/livewire/admin/left-menu-mobile.blade.php');
         $css = file_get_contents(__DIR__.'/../../resources/css/admin.css');
 
-        $this->assertStringContainsString('name="chevron-right"', $leftMenu);
-        $this->assertStringContainsString('name="chevron-down"', $leftMenu);
-        $this->assertStringContainsString('dtree-folder-icon', $leftMenu);
-        $this->assertStringContainsString('dtree-folder-icon-open', $leftMenu);
+        $this->assertStringContainsString("\$isLastCategory ? 'plusbottom.gif' : 'plus.gif'", $leftMenu);
+        $this->assertStringContainsString("\$isLastCategory ? 'minusbottom.gif' : 'minus.gif'", $leftMenu);
+        $this->assertStringContainsString("x-bind:src=\"isOpen ? @js(\$dtreeImg('folderopen.gif')) : @js(\$dtreeImg('folder.gif'))\"", $leftMenu);
         $this->assertStringContainsString('dtree-text ml-1', $leftMenu);
         $this->assertStringContainsString('h-[100dvh]', $mobileMenu);
         $this->assertStringContainsString('h-[calc(100dvh-64px)]', $mobileMenu);
@@ -1109,17 +1110,15 @@ class LaravelAdminUiServiceProviderTest extends TestCase
         $this->assertStringContainsString("const link = \$el.querySelector('a.node')", $leftMenu);
         $this->assertStringContainsString("window.open(link.href, '_blank', 'noopener')", $leftMenu);
         $this->assertStringContainsString('class="node ml-1', $leftMenu);
-        $this->assertStringContainsString("\$menu->icon ?: 'file-lines'", $leftMenu);
-        $this->assertStringContainsString("\$dtreeImg('empty.gif')", $leftMenu);
-        $this->assertStringNotContainsString("'line.gif'", $leftMenu);
-        $this->assertStringContainsString('.dtree .dTreeNode:hover', $css);
-        $this->assertStringContainsString('.dark .dtree .dTreeNode:hover', $css);
-        $this->assertStringContainsString('.dtree-folder-icon::after', $css);
-        $this->assertStringContainsString('.dark .dtree .dtree-folder-icon::after', $css);
-
-        foreach (['plus.gif', 'minus.gif', 'plusbottom.gif', 'minusbottom.gif', 'folder.gif', 'folderopen.gif', 'page.gif'] as $legacyIcon) {
-            $this->assertStringNotContainsString($legacyIcon, $leftMenu);
-        }
+        $this->assertStringContainsString('class="inline-flex w-[18px] shrink-0 items-center justify-center"', $leftMenu);
+        $this->assertStringContainsString(':name="$menu->icon" class="dtree-menu-icon dtree-menu-icon-page size-4"', $leftMenu);
+        $this->assertStringContainsString("\$dtreeImg('page.gif')", $leftMenu);
+        $this->assertStringContainsString("\$isLastCategory ? 'empty.gif' : 'line.gif'", $leftMenu);
+        $this->assertStringContainsString("\$loop->last ? 'joinbottom.gif' : 'join.gif'", $leftMenu);
+        $this->assertStringNotContainsString('.dtree .dTreeNode:hover', $css);
+        $this->assertStringNotContainsString('.dtree .dTreeNode:focus-within', $css);
+        $this->assertStringContainsString('.dtree a.nodeSel:hover', $css);
+        $this->assertStringContainsString('.dtree a:focus-visible', $css);
     }
 
     public function test_packaged_views_do_not_assume_host_home_route_or_favicons(): void

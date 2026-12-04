@@ -442,7 +442,6 @@ span.cursor-pointer:hover {
     padding-right: 6px;
     border-radius: 8px;
     white-space: nowrap;
-    transition: background-color 120ms ease, color 120ms ease;
   }
   .dtree button.dTreeNode {
     width: 100%;
@@ -453,13 +452,10 @@ span.cursor-pointer:hover {
     font: inherit;
     text-align: left;
   }
-  .dtree button.dTreeNode:focus-visible {
+  .dtree button.dTreeNode:focus-visible,
+  .dtree a:focus-visible {
     outline: 2px solid #6657c2;
     outline-offset: 2px;
-  }
-  .dtree .dTreeNode:hover,
-  .dtree .dTreeNode:focus-within {
-    background-color: rgb(134 166 104 / 0.24);
   }
   .dtree .dTreeNode a {
     padding: 0px 1px;
@@ -548,10 +544,6 @@ span.cursor-pointer:hover {
   .dark .dtree a.nodeSel {
     background-color: rgb(77 111 90 / 0.82);
     color: #ffffff;
-  }
-  .dark .dtree .dTreeNode:hover,
-  .dark .dtree .dTreeNode:focus-within {
-    background-color: rgb(96 129 104 / 0.3);
   }
   .dark .dtree .dtree-toggle {
     color: #9aa49d;
