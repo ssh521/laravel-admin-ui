@@ -67,21 +67,21 @@
                                     <img src="{{ $dtreeImg($loop->last ? 'joinbottom.gif' : 'join.gif') }}" alt="" class="dtree-img" />
                                 </span>
                                 @if(filled($menu->icon))
-                                    <span class="inline-flex w-[18px] shrink-0 items-center justify-center">
-                                        <x-laravel-admin::admin.icon :name="$menu->icon" class="dtree-menu-icon dtree-menu-icon-page size-4" />
+                                    <span class="inline-flex w-[18px] shrink-0 items-center justify-center *:size-3">
+                                        <x-laravel-admin::admin.icon :name="$menu->icon" class="dtree-menu-icon dtree-menu-icon-page" />
                                     </span>
                                 @else
                                     <img src="{{ $dtreeImg('page.gif') }}" alt="" class="dtree-img" />
                                 @endif
                                 @if($menu->target === '_blank')
                                     <a href="{{ $menu->url }}" target="_blank" title="{{ $menu->name }}"
-                                        class="node ml-1 {{ $menu->isCurrentPage() ? 'nodeSel' : '' }}">
+                                        class="node ml-0.5 {{ $menu->isCurrentPage() ? 'nodeSel' : '' }}">
                                         {{ $menu->name }}
                                     </a>
                                     <img src="{{ $dtreeImg('globe.gif') }}" alt="" class="w-3 h-3 ml-1 opacity-60 flex-shrink-0" />
                                 @else
                                     <a href="{{ $menu->url }}" target="{{ $menu->target ?? '_self' }}" title="{{ $menu->name }}"
-                                        class="node ml-1 {{ $menu->isCurrentPage() ? 'nodeSel' : '' }}">
+                                        class="node ml-0.5 {{ $menu->isCurrentPage() ? 'nodeSel' : '' }}">
                                         {{ $menu->name }}
                                     </a>
                                 @endif

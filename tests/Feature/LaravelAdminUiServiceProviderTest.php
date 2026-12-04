@@ -1109,9 +1109,9 @@ class LaravelAdminUiServiceProviderTest extends TestCase
         $this->assertStringContainsString("window.location.href = @js(route('admin.index'))", $leftMenu);
         $this->assertStringContainsString("const link = \$el.querySelector('a.node')", $leftMenu);
         $this->assertStringContainsString("window.open(link.href, '_blank', 'noopener')", $leftMenu);
-        $this->assertStringContainsString('class="node ml-1', $leftMenu);
-        $this->assertStringContainsString('class="inline-flex w-[18px] shrink-0 items-center justify-center"', $leftMenu);
-        $this->assertStringContainsString(':name="$menu->icon" class="dtree-menu-icon dtree-menu-icon-page size-4"', $leftMenu);
+        $this->assertStringContainsString('class="node ml-0.5 ', $leftMenu);
+        $this->assertStringContainsString('class="inline-flex w-[18px] shrink-0 items-center justify-center *:size-3"', $leftMenu);
+        $this->assertStringContainsString(':name="$menu->icon" class="dtree-menu-icon dtree-menu-icon-page"', $leftMenu);
         $this->assertStringContainsString("\$dtreeImg('page.gif')", $leftMenu);
         $this->assertStringContainsString("\$isLastCategory ? 'empty.gif' : 'line.gif'", $leftMenu);
         $this->assertStringContainsString("\$loop->last ? 'joinbottom.gif' : 'join.gif'", $leftMenu);
