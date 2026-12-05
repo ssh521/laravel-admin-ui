@@ -878,6 +878,8 @@ class LaravelAdminUiServiceProviderTest extends TestCase
     {
         $adminUsers = file_get_contents(__DIR__.'/../../resources/views/admin/admin-users/index.blade.php');
         $roles = file_get_contents(__DIR__.'/../../resources/views/admin/roles/index.blade.php');
+        $menus = file_get_contents(__DIR__.'/../../resources/views/admin/menus/index.blade.php');
+        $menuCategories = file_get_contents(__DIR__.'/../../resources/views/admin/menu-categories/index.blade.php');
         $login = file_get_contents(__DIR__.'/../../resources/views/admin/auth/login.blade.php');
         $userForm = file_get_contents(__DIR__.'/../../resources/views/admin/users/partials/form.blade.php');
         $userEditModal = file_get_contents(__DIR__.'/../../resources/views/livewire/admin/users/user-edit-modal.blade.php');
@@ -885,7 +887,7 @@ class LaravelAdminUiServiceProviderTest extends TestCase
         $roleShowModal = file_get_contents(__DIR__.'/../../resources/views/livewire/admin/roles/role-show-modal.blade.php');
         $menuCategoryManagerModal = file_get_contents(__DIR__.'/../../resources/views/livewire/admin/menu-categories/menu-category-manager-modal.blade.php');
 
-        foreach ([$adminUsers, $roles] as $index) {
+        foreach ([$adminUsers, $roles, $menus, $menuCategories] as $index) {
             $this->assertStringContainsString('<x-laravel-admin::admin.page-section', $index);
             $this->assertStringNotContainsString('<div class="w-full bg-white px-2 py-2 dark:bg-gray-900">', $index);
         }

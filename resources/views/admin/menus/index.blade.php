@@ -31,8 +31,7 @@
         };
     @endphp
 
-    <div class="w-full bg-white px-2 py-2 dark:bg-gray-900">
-        <div class="min-h-[560px] bg-white px-4 py-6 sm:px-6 lg:px-8 dark:bg-gray-900" x-data="{ filtersOpen: false }">
+    <x-laravel-admin::admin.page-section x-data="{ filtersOpen: false }">
             <div class="sm:flex sm:items-start sm:justify-between">
                 <div class="sm:flex-auto">
                     <h1 class="text-2xl font-semibold leading-7 text-gray-900 dark:text-white">
@@ -248,8 +247,7 @@
             <div class="mt-6 text-sm">
                 {!! $menus->appends(request()->query())->links() !!}
             </div>
-        </div>
-    </div>
+    </x-laravel-admin::admin.page-section>
 
     <livewire:admin.modal-stack />
 
