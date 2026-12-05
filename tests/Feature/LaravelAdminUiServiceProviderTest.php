@@ -433,7 +433,8 @@ class LaravelAdminUiServiceProviderTest extends TestCase
         $this->assertStringContainsString('overflow-x-auto', $tableShell);
         $this->assertStringContainsString('sm:min-h-64', $tableShell);
         $this->assertStringContainsString('권한 목록', $pageSection);
-        $this->assertStringContainsString('dark:bg-gray-900', $pageSection);
+        $this->assertStringContainsString('<section class="w-full border border-[#d6d6c4] bg-white p-1.5 dark:border-gray-700 dark:bg-gray-900">', $pageSection);
+        $this->assertStringContainsString('<div class="min-h-[560px] border border-[#dcdbdc] bg-white px-4 py-6 sm:px-6 lg:px-8 dark:border-gray-600 dark:bg-gray-900">', $pageSection);
         $this->assertStringContainsString('focus:border-indigo-500', $input);
         $this->assertStringContainsString('w-full', $input);
         $this->assertStringContainsString('<select', $select);

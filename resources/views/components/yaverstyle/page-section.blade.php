@@ -3,8 +3,8 @@
     'description' => null,
 ])
 
-<section {{ $attributes->merge(['class' => 'w-full bg-white px-2 py-2 dark:bg-gray-900']) }}>
-    <div class="min-h-[560px] bg-white px-4 py-6 sm:px-6 lg:px-8 dark:bg-gray-900">
+<section {{ $attributes->merge(['class' => 'w-full border border-[#d6d6c4] bg-white p-1.5 dark:border-gray-700 dark:bg-gray-900']) }}>
+    <div class="min-h-[560px] border border-[#dcdbdc] bg-white px-4 py-6 sm:px-6 lg:px-8 dark:border-gray-600 dark:bg-gray-900">
         @if ($title || $description || isset($actions))
             <div class="sm:flex sm:items-center sm:justify-between">
                 <div class="sm:flex-auto">
